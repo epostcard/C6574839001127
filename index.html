@@ -1,0 +1,2715 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Merry Christmas ✨ Interactive Card Studio</title>
+<!-- Open Graph / Telegram Link Preview -->
+<meta content="website" property="og:type"/>
+<meta content="epost.cards" property="og:site_name"/>
+<meta content="Merry Christmas ✨ Special Surprise Card" property="og:title"/>
+<meta content="သင့်အတွက် အထူးဖန်တီးထားသော ခရစ္စမတ် ဆုတောင်းကတ်လေးကို ဖွင့်ကြည့်လိုက်ပါ 🎄✨" property="og:description"/>
+<meta content="summary" name="twitter:card"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&amp;family=Noto+Sans+Myanmar:wght@400;500;600;700&amp;family=Quicksand:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Lightweight MP3 Encoder for Client-Side Audio Compression -->
+
+<style>
+    /* ==========================================================================
+       1. THEME VARIABLES & NEUMORPHISM BASE STYLES
+       ========================================================================== */
+    :root {
+      --font-main: 'Quicksand', 'Noto Sans Myanmar', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-vintage: 'Cormorant Garamond', 'Noto Sans Myanmar', Georgia, serif;
+      --bg-grad: radial-gradient(circle at 50% 32%, #132e4d 0%, #081526 58%, #040914 100%);
+      --neu-surface: linear-gradient(145deg, #4b121b, #23121b 52%, #102920);
+      --neu-msg-surface: linear-gradient(145deg, #123326, #1b141d);
+      --neu-bar-bg: linear-gradient(145deg, #1b283c, #111927);
+      --neu-pill-bg: linear-gradient(145deg, #213047, #152030);
+      --neu-inset-bg: #0e1624;
+      --neu-shadow-out: 7px 7px 16px rgba(2, 6, 14, 0.72), -4px -4px 12px rgba(255, 255, 255, 0.06);
+      --neu-shadow-sm: 4px 4px 9px rgba(2, 6, 14, 0.65), -2px -2px 7px rgba(255, 255, 255, 0.06);
+      --neu-shadow-in: inset 3px 3px 7px rgba(2, 6, 14, 0.75), inset -2px -2px 6px rgba(255, 255, 255, 0.06);
+      --accent: #facc15;
+      --accent-2: #38bdf8;
+      --accent-soft: rgba(250, 204, 21, 0.16);
+      --accent-border: rgba(250, 204, 21, 0.42);
+      --wave-rgb: 125, 211, 252;
+    }
+
+    body[data-theme="midnight-pine"] {
+      --bg-grad: radial-gradient(circle at 50% 32%, #132e4d 0%, #081526 58%, #040914 100%);
+      --neu-surface: linear-gradient(145deg, #4f131d, #261018 50%, #102a21);
+      --neu-msg-surface: linear-gradient(145deg, #123326, #1c141d);
+      --accent: #facc15;
+      --accent-2: #38bdf8;
+      --accent-soft: rgba(250, 204, 21, 0.16);
+      --accent-border: rgba(250, 204, 21, 0.42);
+      --wave-rgb: 125, 211, 252;
+    }
+
+    body[data-theme="crimson-velvet"] {
+      --bg-grad: radial-gradient(circle at 50% 30%, #4c0d18 0%, #26060c 58%, #120205 100%);
+      --neu-surface: linear-gradient(145deg, #6e1919, #3b0b0b 52%, #1c1716);
+      --neu-msg-surface: linear-gradient(145deg, #420c0c, #1f1918);
+      --accent: #fde047;
+      --accent-2: #fb7185;
+      --accent-soft: rgba(253, 224, 71, 0.18);
+      --accent-border: rgba(253, 224, 71, 0.46);
+      --wave-rgb: 253, 224, 71;
+    }
+
+    body[data-theme="frosty-aurora"] {
+      --bg-grad: radial-gradient(circle at 50% 28%, #134e4a 0%, #0f172a 55%, #020617 100%);
+      --neu-surface: linear-gradient(145deg, #135450, #1c1b42 55%, #0f172a);
+      --neu-msg-surface: linear-gradient(145deg, #124d49, #1b1a3d);
+      --accent: #6ee7b7;
+      --accent-2: #e879f9;
+      --accent-soft: rgba(110, 231, 183, 0.16);
+      --accent-border: rgba(110, 231, 183, 0.42);
+      --wave-rgb: 110, 231, 183;
+    }
+
+    body[data-theme="golden-cocoa"] {
+      --bg-grad: radial-gradient(circle at 50% 32%, #451a03 0%, #270e02 58%, #120601 100%);
+      --neu-surface: linear-gradient(145deg, #692e0d, #3b1704 50%, #144728);
+      --neu-msg-surface: linear-gradient(145deg, #401904, #144527);
+      --accent: #fde68a;
+      --accent-2: #fb923c;
+      --accent-soft: rgba(253, 230, 138, 0.16);
+      --accent-border: rgba(253, 230, 138, 0.45);
+      --wave-rgb: 253, 230, 138;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: var(--font-main);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      overflow: hidden;
+      background: var(--bg-grad);
+      height: 100vh;
+      width: 100vw;
+      color: #fff;
+      position: relative;
+      user-select: none;
+      transition: background 0.5s ease;
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: auto;
+    }
+
+    /* Thick Fluffy Multi-Layer Bottom Snow */
+    .snow-ground {
+      position: fixed;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 22vh;
+      min-height: 130px;
+      max-height: 230px;
+      z-index: 2;
+      pointer-events: none;
+      filter: drop-shadow(0 -6px 18px rgba(226, 232, 240, 0.25));
+    }
+
+    /* ==========================================================================
+       2. EDIT / PREVIEW MODE VISIBILITY & INLINE EDITING
+       ========================================================================== */
+    body.mode-preview .edit-only {
+      display: none !important;
+    }
+    body.mode-edit .preview-only {
+      display: none !important;
+    }
+
+    body.mode-edit [contenteditable="true"] {
+      outline: 1.5px dashed rgba(253, 224, 71, 0.55);
+      border-radius: 8px;
+      padding: 2px 7px;
+      cursor: text;
+      user-select: text;
+      transition: outline-color 0.2s, background-color 0.2s;
+    }
+    body.mode-edit [contenteditable="true"]:hover,
+    body.mode-edit [contenteditable="true"]:focus {
+      outline: 1.5px solid #fde047;
+      background-color: rgba(253, 224, 71, 0.14);
+    }
+
+    /* High-contrast outline on light vintage cream paper in Edit mode */
+    body.mode-edit .message-card [contenteditable="true"] {
+      outline: 1.5px dashed rgba(146, 64, 14, 0.55);
+    }
+    body.mode-edit .message-card [contenteditable="true"]:hover,
+    body.mode-edit .message-card [contenteditable="true"]:focus {
+      outline: 1.5px solid #92400e;
+      background-color: rgba(217, 119, 6, 0.12);
+    }
+
+    /* ==========================================================================
+       3. CLEAN & TIDY NEUMORPHISM TOP EDIT BAR
+       ========================================================================== */
+    #studio-toolbar {
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      width: 95%;
+      max-width: 640px;
+      background: var(--neu-bar-bg);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 20px;
+      padding: 8px 10px;
+      box-shadow: 0 14px 32px rgba(2, 6, 15, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+
+    #studio-toolbar.collapsed {
+      width: auto;
+      max-width: 95%;
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+    #studio-toolbar.collapsed .toolbar-secondary,
+    #studio-toolbar.collapsed .stage-tabs {
+      display: none !important;
+    }
+
+    .toolbar-primary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Neumorphic Inset Mode Switch */
+    .mode-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--neu-inset-bg);
+      padding: 3px;
+      border-radius: 13px;
+      box-shadow: var(--neu-shadow-in);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      flex-shrink: 0;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .mode-btn.active {
+      background: linear-gradient(145deg, #fde047, #eab308);
+      color: #0f172a;
+      box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.5), -1px -1px 4px rgba(255, 255, 255, 0.35);
+    }
+
+    /* Neumorphic Stage Step Tabs */
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: var(--neu-inset-bg);
+      padding: 3px;
+      border-radius: 13px;
+      box-shadow: var(--neu-shadow-in);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      flex: 1;
+      min-width: 0;
+    }
+
+    .stage-tab {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+    .stage-tab.active {
+      background: var(--neu-pill-bg);
+      color: var(--accent);
+      box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6), -1px -1px 4px rgba(255, 255, 255, 0.08);
+    }
+
+    .bar-collapse-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: var(--neu-pill-bg);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--neu-shadow-sm);
+      flex-shrink: 0;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .bar-collapse-btn:active {
+      box-shadow: var(--neu-shadow-in);
+      transform: scale(0.95);
+    }
+
+    /* Second Row: 4 Clean Balanced Controls */
+    .toolbar-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .toolbar-secondary::-webkit-scrollbar {
+      display: none;
+    }
+
+    .neu-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 11px;
+      background: var(--neu-pill-bg);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: var(--neu-shadow-sm);
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .passcode-editor-pill input {
+      width: 44px;
+      height: 21px;
+      background: var(--neu-inset-bg);
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      border-radius: 7px;
+      box-shadow: var(--neu-shadow-in);
+      color: #fef08a;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 1.5px;
+      outline: none;
+    }
+
+    /* Compact Neumorphic Theme Swatches */
+    .theme-swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 11px;
+      background: var(--neu-inset-bg);
+      box-shadow: var(--neu-shadow-in);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      flex-shrink: 0;
+    }
+
+    .theme-btn {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+    }
+    .theme-btn.active {
+      transform: scale(1.18);
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px var(--accent), 2px 2px 6px rgba(0, 0, 0, 0.7);
+    }
+
+    /* MP3 Upload Pill */
+    .mp3-upload-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .mp3-btn {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 11px;
+      background: var(--neu-pill-bg);
+      border: 1px solid rgba(253, 224, 71, 0.32);
+      box-shadow: var(--neu-shadow-sm);
+      color: #fef08a;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      max-width: 155px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+    .mp3-btn:active {
+      box-shadow: var(--neu-shadow-in);
+      transform: scale(0.97);
+    }
+
+    .mp3-clear-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(252, 165, 165, 0.38);
+      color: #fecaca;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .toolbar-right-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .size-badge {
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 9px;
+      background: var(--neu-inset-bg);
+      box-shadow: var(--neu-shadow-in);
+      border: 1px solid rgba(134, 239, 172, 0.25);
+      color: #86efac;
+      font-size: 10px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .size-badge.warn {
+      border-color: rgba(253, 224, 71, 0.45);
+      color: #fde047;
+    }
+
+    .tool-icon-btn {
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 11px;
+      background: var(--neu-pill-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--neu-shadow-sm);
+      color: #f1f5f9;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+    .tool-icon-btn:active {
+      box-shadow: var(--neu-shadow-in);
+      transform: scale(0.96);
+    }
+
+    /* ==========================================================================
+       4. PLAYING MUSIC INDICATOR (SHOWN ONLY WHEN SONG PLAYS, NON-CLICKABLE)
+       ========================================================================== */
+    #music-badge {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      z-index: 100;
+      background: linear-gradient(145deg, #fffbeb, #fef3c7);
+      color: #78350f;
+      border: 1.5px solid #f59e0b;
+      border-radius: 30px;
+      padding: 8px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      user-select: none;
+      box-shadow: 5px 5px 14px rgba(0, 0, 0, 0.45), -2px -2px 8px rgba(255, 255, 255, 0.18);
+      animation: fadeInBadge 0.35s ease forwards;
+    }
+    #music-badge.visible {
+      display: flex;
+    }
+    @keyframes fadeInBadge {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .music-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #16a34a;
+      box-shadow: 0 0 8px #22c55e;
+      animation: pulseDot 1.2s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+
+    /* ==========================================================================
+       5. STAGE 1: NEUMORPHISM CHRISTMAS VIBE PASSCODE LOCK
+       ========================================================================== */
+    #passcode-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    #passcode-screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.94);
+    }
+
+    body.mode-edit #passcode-screen {
+      padding-top: 102px;
+    }
+
+    .christmas-lock-card {
+      position: relative;
+      width: 320px;
+      max-width: 94vw;
+      background: var(--neu-surface);
+      border: 1.5px solid var(--accent-border);
+      border-radius: 28px;
+      padding: 38px 22px 24px 22px;
+      text-align: center;
+      box-shadow:
+        12px 12px 28px rgba(2, 5, 12, 0.78),
+        -6px -6px 18px rgba(255, 255, 255, 0.06),
+        inset 1px 1px 2px rgba(255, 255, 255, 0.12);
+    }
+
+    .christmas-lock-card::before {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      border-radius: 22px;
+      border: 1px dashed var(--accent-border);
+      pointer-events: none;
+    }
+
+    .wreath-badge {
+      position: absolute;
+      top: -34px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 64px;
+      pointer-events: none;
+    }
+
+    .snow-cap-left, .snow-cap-right {
+      position: absolute;
+      top: -3px;
+      width: 56px;
+      height: 13px;
+      background: #f8fafc;
+      border-radius: 12px 12px 18px 18px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.25);
+    }
+    .snow-cap-left { left: 16px; transform: rotate(-3deg); }
+    .snow-cap-right { right: 16px; transform: rotate(3deg); }
+
+    .keypad-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .keypad-subtitle {
+      font-size: 12.5px;
+      color: #fecaca;
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+
+    /* Neumorphic Inset Ornament Well */
+    .ornament-dots {
+      display: inline-flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 18px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.28);
+      box-shadow: inset 3px 3px 7px rgba(0, 0, 0, 0.65), inset -2px -2px 5px rgba(255, 255, 255, 0.07);
+    }
+
+    .ornament {
+      position: relative;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1.5px solid var(--accent-border);
+      box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.5);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .ornament::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 1px;
+    }
+    .ornament.filled {
+      transform: scale(1.18);
+      border-color: #fff;
+    }
+    .ornament:nth-child(1).filled { background: #ef4444; box-shadow: 0 0 10px #ef4444; }
+    .ornament:nth-child(2).filled { background: #eab308; box-shadow: 0 0 10px #eab308; }
+    .ornament:nth-child(3).filled { background: #22c55e; box-shadow: 0 0 10px #22c55e; }
+    .ornament:nth-child(4).filled { background: #38bdf8; box-shadow: 0 0 10px #38bdf8; }
+
+    .ornament.success {
+      background: #4ade80 !important;
+      box-shadow: 0 0 14px #4ade80 !important;
+      transform: scale(1.25);
+    }
+    .ornament.error {
+      background: #dc2626 !important;
+      border-color: #fca5a5 !important;
+    }
+
+    .shake {
+      animation: shakeAnim 0.38s ease;
+    }
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-5px); }
+    }
+
+    .keys-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+      justify-items: center;
+    }
+
+    /* Neumorphic Extruded Keypad Buttons */
+    .key-btn {
+      width: 64px;
+      height: 52px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.22));
+      color: #fffbeb;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow:
+        5px 5px 11px rgba(0, 0, 0, 0.55),
+        -3px -3px 8px rgba(255, 255, 255, 0.08);
+      transition: transform 0.1s ease, box-shadow 0.12s ease, background 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .key-btn:active {
+      transform: scale(0.94);
+      box-shadow:
+        inset 3px 3px 7px rgba(0, 0, 0, 0.65),
+        inset -2px -2px 6px rgba(255, 255, 255, 0.08);
+      background: var(--accent-soft);
+    }
+    .key-btn.deco-btn {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      font-size: 21px;
+      pointer-events: none;
+    }
+    .key-btn.clear-btn {
+      background: linear-gradient(145deg, rgba(220, 38, 38, 0.45), rgba(127, 29, 29, 0.5));
+      border-color: rgba(252, 165, 165, 0.35);
+      color: #fecaca;
+      font-size: 17px;
+    }
+
+    /* ==========================================================================
+       6. STAGE 2: CHRISTMAS TREE PROMPT
+       ========================================================================== */
+    #tree-hint {
+      position: fixed;
+      bottom: 42px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e293b;
+      background: linear-gradient(145deg, #fef9c3, #fde047);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      padding: 10px 24px;
+      border-radius: 25px;
+      box-shadow: 6px 6px 16px rgba(0, 0, 0, 0.55), -3px -3px 10px rgba(255, 255, 255, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    #tree-hint.visible {
+      opacity: 1;
+      pointer-events: auto;
+      animation: floatHint 2.2s ease-in-out infinite;
+    }
+    body.mode-edit #tree-hint {
+      cursor: text;
+    }
+    @keyframes floatHint {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, -6px); }
+    }
+
+    /* ==========================================================================
+       7. STAGE 3: VINTAGE CHRISTMAS SCRAPBOOK PAPER WISH CARD
+       ========================================================================== */
+    #message-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.55s ease;
+      padding: 16px;
+    }
+    #message-screen.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    body.mode-edit #message-screen {
+      padding-top: 96px;
+    }
+
+    /* Outer Kraft Vintage Scrapbook Backing with Gold Glitter Flakes */
+    .message-card {
+      position: relative;
+      max-width: 470px;
+      width: 100%;
+      border-radius: 18px;
+      padding: 46px 26px 38px 26px;
+      text-align: center;
+      overflow: hidden;
+      background-color: #d3bfa6;
+      background-image:
+        radial-gradient(circle at 18% 72%, rgba(212, 175, 55, 0.55) 1.2px, transparent 1.8px),
+        radial-gradient(circle at 76% 24%, rgba(234, 179, 8, 0.5) 1.5px, transparent 2px),
+        radial-gradient(circle at 38% 86%, rgba(180, 134, 28, 0.45) 1.3px, transparent 1.9px),
+        radial-gradient(circle at 84% 58%, rgba(245, 208, 97, 0.5) 1.1px, transparent 1.6px),
+        radial-gradient(circle at 12% 35%, rgba(161, 120, 42, 0.35) 1px, transparent 1.5px),
+        linear-gradient(155deg, #dcc9b1 0%, #cdb79c 52%, #bfa586 100%);
+      background-size: 95px 95px, 120px 120px, 85px 85px, 110px 110px, 70px 70px, 100% 100%;
+      border: 1.5px solid rgba(255, 244, 224, 0.55);
+      box-shadow:
+        0 20px 46px rgba(2, 6, 15, 0.8),
+        0 4px 14px rgba(0, 0, 0, 0.45),
+        inset 0 0 36px rgba(101, 72, 42, 0.25);
+    }
+
+    /* Inner Tilted Handmade Deckle-Edge Cream Paper Sheet */
+    .vintage-cream-sheet {
+      position: relative;
+      z-index: 3;
+      margin: 0 auto;
+      padding: 28px 22px 26px 22px;
+      transform: rotate(-1.2deg);
+      transition: transform 0.25s ease;
+    }
+
+    /* Background layer with rough handmade deckled edge filter (keeps text 100% sharp) */
+    .vintage-cream-sheet::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: 6px;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.55), transparent 60%),
+        linear-gradient(160deg, #faf3e6 0%, #f3e7d1 55%, #eadac0 100%);
+      box-shadow:
+        3px 6px 16px rgba(62, 40, 20, 0.28),
+        -1px -1px 4px rgba(255, 255, 255, 0.65),
+        inset 0 0 18px rgba(188, 160, 122, 0.22);
+      filter: url(#vintage-deckle-edge);
+    }
+
+    /* Decorative Collage SVG Layer (Pine garland, heart cookie, gingerbread man, Christmas tree, stamp) */
+    .vintage-collage-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .vintage-bg-accents-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.78;
+    }
+
+    .message-title {
+      font-family: var(--font-vintage);
+      color: #7c1d24;
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin-bottom: 12px;
+      display: inline-block;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    .message-body {
+      color: #2b1d14;
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.82;
+      min-height: 118px;
+      max-height: min(46vh, 330px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
+      text-align: left;
+      white-space: pre-wrap;
+      padding: 6px 10px 10px 8px;
+      border-radius: 10px;
+      background: transparent;
+      position: relative;
+      z-index: 6;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(124, 29, 36, 0.45) rgba(180, 140, 95, 0.16);
+    }
+
+    .message-body::-webkit-scrollbar {
+      width: 5px;
+    }
+    .message-body::-webkit-scrollbar-track {
+      background: rgba(180, 140, 95, 0.16);
+      border-radius: 999px;
+    }
+    .message-body::-webkit-scrollbar-thumb {
+      background: rgba(124, 29, 36, 0.45);
+      border-radius: 999px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 18px;
+      background: #7c1d24;
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 0.8s infinite;
+    }
+    body.mode-edit .cursor {
+      display: none;
+    }
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    #close-msg-btn {
+      position: relative;
+      z-index: 7;
+      margin-top: 16px;
+      background: linear-gradient(145deg, #2b542e, #1a381d);
+      color: #fef6df;
+      border: 1.5px solid #d4af37;
+      border-radius: 999px;
+      padding: 9px 26px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 6px 16px rgba(45, 28, 12, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: opacity 0.4s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    #close-msg-btn:active {
+      transform: scale(0.96);
+    }
+    #close-msg-btn.visible,
+    body.mode-edit #close-msg-btn {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    body.mode-edit #close-msg-btn {
+      cursor: text;
+      background: linear-gradient(145deg, #3b593c, #243b25);
+      border: 1.5px dashed #b45309;
+    }
+
+    @media (max-width: 480px) {
+      .message-card {
+        padding: 40px 18px 32px 18px;
+      }
+      .vintage-cream-sheet {
+        padding: 24px 16px 22px 16px;
+      }
+      .message-title {
+        font-size: 24px;
+      }
+      .message-body {
+        font-size: 14.5px;
+        line-height: 1.75;
+        max-height: min(44vh, 290px);
+      }
+    }
+
+    /* ==========================================================================
+       8. STAGE 4: CLOTHESLINE 3-PHOTO GALLERY
+       ========================================================================== */
+    #gallery-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.7s ease;
+    }
+    #gallery-screen.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    body.mode-edit #gallery-screen {
+      padding-top: 96px;
+    }
+
+    .clothesline-wrapper {
+      position: relative;
+      width: 94%;
+      max-width: 900px;
+      height: 360px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding-top: 40px;
+    }
+
+    .rope-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 120px;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .hanging-photo {
+      position: relative;
+      background: linear-gradient(145deg, #ffffff, #f1f5f9);
+      padding: 11px 11px 28px 11px;
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.58), inset 0 1px 0 #ffffff;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transform-origin: top center;
+      will-change: transform;
+      transition: transform 0.25s ease;
+      width: 220px;
+      z-index: 3;
+    }
+
+    .hanging-photo:nth-child(2) {
+      margin-top: 18px;
+      animation: swayLeft 4s ease-in-out infinite;
+    }
+    .hanging-photo:nth-child(3) {
+      margin-top: 44px;
+      animation: swayCenter 4.5s ease-in-out infinite;
+    }
+    .hanging-photo:nth-child(4) {
+      margin-top: 18px;
+      animation: swayRight 4.2s ease-in-out infinite;
+    }
+
+    body.mode-edit .hanging-photo {
+      animation: none !important;
+      transform: rotate(0deg) !important;
+    }
+
+    body.mode-preview .hanging-photo:hover {
+      animation-play-state: paused;
+      transform: scale(1.07) rotate(0deg) !important;
+      z-index: 10;
+    }
+
+    @keyframes swayLeft {
+      0%, 100% { transform: rotate(-3.5deg); }
+      50% { transform: rotate(2deg); }
+    }
+    @keyframes swayCenter {
+      0%, 100% { transform: rotate(2deg); }
+      50% { transform: rotate(-2deg); }
+    }
+    @keyframes swayRight {
+      0%, 100% { transform: rotate(3.5deg); }
+      50% { transform: rotate(-2deg); }
+    }
+
+    .clip {
+      position: absolute;
+      top: -17px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 30px;
+      background: linear-gradient(90deg, #b45309, #d97706, #b45309);
+      border-radius: 3px;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+      z-index: 5;
+    }
+    .clip::after {
+      content: '';
+      position: absolute;
+      top: 13px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: #78350f;
+    }
+
+    .photo-img-box {
+      position: relative;
+      width: 100%;
+      height: 205px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #e2e8f0;
+      box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.15);
+    }
+
+    .hanging-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+
+    .change-photo-badge {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      color: #fef08a;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      opacity: 0.92;
+      transition: background 0.2s;
+    }
+    .change-photo-badge:hover {
+      background: rgba(15, 23, 42, 0.75);
+    }
+
+    .photo-caption {
+      color: #1e293b;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+    body.mode-edit .photo-caption[contenteditable="true"] {
+      outline: 1.5px dashed #d97706;
+      background: #fef3c7;
+      color: #78350f;
+    }
+
+    /* ==========================================================================
+       9. LIGHTBOX & NEUMORPHISM MODALS
+       ========================================================================== */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(5, 12, 23, 0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    #lightbox.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .lightbox-content {
+      background: linear-gradient(145deg, #ffffff, #f1f5f9);
+      padding: 12px 12px 18px 12px;
+      border-radius: 18px;
+      max-width: 90vw;
+      max-height: 82vh;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.85);
+      text-align: center;
+    }
+    .lightbox-content img {
+      max-width: 440px;
+      max-height: 68vh;
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+    }
+    #lb-caption {
+      color: #1e293b;
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .lb-btn {
+      position: fixed;
+      background: var(--neu-pill-bg);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 5px 5px 14px rgba(0, 0, 0, 0.7), -2px -2px 8px rgba(255, 255, 255, 0.08);
+    }
+    #lb-close { top: 22px; right: 22px; }
+    #lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+    #lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+
+    #reset-modal, #processing-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(2, 6, 15, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    #reset-modal.visible, #processing-modal.visible {
+      display: flex;
+    }
+    .modal-box {
+      background: var(--neu-bar-bg);
+      border: 1.5px solid var(--accent-border);
+      border-radius: 24px;
+      padding: 24px 20px;
+      max-width: 315px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 12px 12px 28px rgba(0, 0, 0, 0.85), -5px -5px 14px rgba(255, 255, 255, 0.05);
+    }
+
+    .loading-spinner {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 12px auto;
+      border: 3px solid rgba(253, 224, 71, 0.25);
+      border-top-color: #fde047;
+      border-radius: 50%;
+      animation: spinLoader 0.8s linear infinite;
+    }
+    @keyframes spinLoader {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 720px) {
+      .clothesline-wrapper {
+        height: auto;
+        padding-top: 28px;
+        gap: 8px;
+      }
+      .hanging-photo {
+        width: 31%;
+        padding: 6px 6px 18px 6px;
+        border-radius: 9px;
+      }
+      .photo-img-box {
+        height: 118px;
+      }
+      .hanging-photo:nth-child(2), .hanging-photo:nth-child(4) { margin-top: 12px; }
+      .hanging-photo:nth-child(3) { margin-top: 26px; }
+      .photo-caption { font-size: 11.5px; }
+    }
+  </style>
+</head>
+<body class="mode-preview" data-theme="midnight-pine">
+<!-- Hidden SVG Filter for Organic Handmade Deckled Paper Edges -->
+<svg aria-hidden="true" height="0" style="position:absolute;pointer-events:none;" width="0">
+<defs>
+<filter height="108%" id="vintage-deckle-edge" width="108%" x="-4%" y="-4%">
+<feturbulence basefrequency="0.045" numoctaves="3" result="noise" type="fractalNoise"></feturbulence>
+<fedisplacementmap in="SourceGraphic" in2="noise" scale="5.5" xchannelselector="R" ychannelselector="G"></fedisplacementmap>
+</filter>
+</defs>
+</svg>
+<!-- MP3 Background Audio (Auto-plays on Passcode Unlock, cannot be toggled off by viewer) -->
+<audio id="bg-music" loop="" preload="auto"></audio>
+<!-- Hidden File Inputs for 3 Photos & MP3 Song -->
+
+
+
+
+<!-- High-FPS Canvas (Snow, 3D Tree, Butterflies, Water Wave Touch Ripples) -->
+<canvas id="scene"></canvas>
+<!-- Thick Fluffy Multi-Layer Bottom Snow -->
+<svg class="snow-ground" preserveaspectratio="none" viewbox="0 0 1440 220">
+<!-- Back Soft Shadow Snowdrift -->
+<path d="M0,45 C260,115 520,5 860,65 C1140,115 1300,20 1440,42 L1440,220 L0,220 Z" fill="#cbd5e1" opacity="0.68"></path>
+<!-- Middle Thick Snow Mound -->
+<path d="M0,78 C340,15 620,125 980,55 C1210,12 1350,65 1440,58 L1440,220 L0,220 Z" fill="#e2e8f0" opacity="0.9"></path>
+<!-- Front Thick Pure White Snow Bank -->
+<path d="M0,102 C290,48 590,145 940,82 C1190,38 1340,95 1440,84 L1440,220 L0,220 Z" fill="#f8fafc"></path>
+<!-- Subtle Snow Crest Highlight -->
+<path d="M0,102 C290,48 590,145 940,82 C1190,38 1340,95 1440,84" fill="none" opacity="0.85" stroke="#ffffff" stroke-width="3"></path>
+</svg>
+<!-- ========================================================================
+       FLOATING EDITOR STUDIO TOOLBAR
+       ======================================================================== -->
+
+<!-- Non-Clickable Playing Music Indicator (Appears ONLY when song starts playing) -->
+<div id="music-badge">
+<span class="music-dot"></span>
+<span id="music-status-text">Playing music</span>
+</div>
+<!-- ========================================================================
+       STAGE 1: CHRISTMAS VIBE PASSCODE LOCK
+       ======================================================================== -->
+<div id="passcode-screen">
+<div class="christmas-lock-card" id="keypad-box">
+<div class="snow-cap-left"></div>
+<div class="snow-cap-right"></div>
+<!-- Holly Leaves & Golden Bells -->
+<svg class="wreath-badge" viewbox="0 0 120 70">
+<path d="M55,32 C40,18 20,22 14,34 C25,36 30,44 24,52 C38,50 48,42 55,32 Z" fill="#15803d" stroke="#86efac" stroke-width="1"></path>
+<path d="M65,32 C80,18 100,22 106,34 C95,36 90,44 96,52 C82,50 72,42 65,32 Z" fill="#15803d" stroke="#86efac" stroke-width="1"></path>
+<path d="M47,34 C42,46 36,52 34,56 L56,56 C55,50 53,42 52,34 Z" fill="#facc15" stroke="#fef08a" stroke-width="1"></path>
+<circle cx="44" cy="58" fill="#ca8a04" r="3"></circle>
+<path d="M73,34 C78,46 84,52 86,56 L64,56 C65,50 67,42 68,34 Z" fill="#eab308" stroke="#fef08a" stroke-width="1"></path>
+<circle cx="76" cy="58" fill="#ca8a04" r="3"></circle>
+<circle cx="60" cy="30" fill="#ef4444" r="5"></circle>
+<circle cx="54" cy="36" fill="#dc2626" r="4.5"></circle>
+<circle cx="66" cy="36" fill="#dc2626" r="4.5"></circle>
+<circle cx="58" cy="28" fill="#fecaca" r="1.5"></circle>
+</svg>
+<div class="keypad-title" data-field="lockTitle" id="lock-title" spellcheck="false">Merry Christmas ✨</div>
+<div class="keypad-subtitle" data-field="lockSubtitle" id="lock-subtitle" spellcheck="false">Passcode ရိုက်ထည့်ပါ ✨</div>
+<div class="ornament-dots" id="dots">
+<div class="ornament"></div>
+<div class="ornament"></div>
+<div class="ornament"></div>
+<div class="ornament"></div>
+</div>
+<div class="keys-grid">
+<button class="key-btn" onclick="pressKey('1')" type="button">1</button>
+<button class="key-btn" onclick="pressKey('2')" type="button">2</button>
+<button class="key-btn" onclick="pressKey('3')" type="button">3</button>
+<button class="key-btn" onclick="pressKey('4')" type="button">4</button>
+<button class="key-btn" onclick="pressKey('5')" type="button">5</button>
+<button class="key-btn" onclick="pressKey('6')" type="button">6</button>
+<button class="key-btn" onclick="pressKey('7')" type="button">7</button>
+<button class="key-btn" onclick="pressKey('8')" type="button">8</button>
+<button class="key-btn" onclick="pressKey('9')" type="button">9</button>
+<div class="key-btn deco-btn">🎄</div>
+<button class="key-btn" onclick="pressKey('0')" type="button">0</button>
+<button class="key-btn clear-btn" onclick="clearKey()" type="button">⌫</button>
+</div>
+</div>
+</div>
+<!-- ========================================================================
+       STAGE 2: CHRISTMAS TREE PROMPT
+       ======================================================================== -->
+<div id="tree-hint" onclick="handleTreeHintClick(event)">
+<span data-field="treeHint" id="tree-hint-text" spellcheck="false">ခရစ္စမတ်သစ်ပင်လေးကို နှိပ်ကြည့်ပါ 🎄</span>
+</div>
+<!-- ========================================================================
+       STAGE 3: VINTAGE CHRISTMAS SCRAPBOOK PAPER WISH CARD
+       ======================================================================== -->
+<div id="message-screen">
+<div class="message-card">
+<!-- Background Scrapbook Paper Accents (Newsprint, Vintage Script, Postage Stamp) -->
+<svg aria-hidden="true" class="vintage-bg-accents-svg" preserveaspectratio="none" viewbox="0 0 470 540">
+<!-- Right Edge Aged Book/Newsprint Strip -->
+<g fill="#5c4632" opacity="0.45" transform="translate(415, 160)">
+<rect fill="#e5d5bc" height="210" rx="2" width="48" x="0" y="0"></rect>
+<rect height="2.2" width="34" x="6" y="12"></rect>
+<rect height="2.2" width="38" x="6" y="20"></rect>
+<rect height="2.2" width="29" x="6" y="28"></rect>
+<rect height="2.2" width="36" x="6" y="36"></rect>
+<rect height="2.2" width="32" x="6" y="48"></rect>
+<rect height="2.2" width="37" x="6" y="56"></rect>
+<rect height="2.2" width="26" x="6" y="64"></rect>
+<rect height="2.2" width="35" x="6" y="76"></rect>
+<rect height="2.2" width="30" x="6" y="84"></rect>
+<rect height="2.2" width="38" x="6" y="96"></rect>
+<rect height="2.2" width="31" x="6" y="104"></rect>
+<rect height="2.2" width="36" x="6" y="112"></rect>
+</g>
+<!-- Bottom-Left Vintage Cursive Script Lines -->
+<g fill="none" opacity="0.38" stroke="#785c3a" stroke-width="1.2">
+<path d="M 12,415 Q 35,408 58,416 T 105,414 T 148,417"></path>
+<path d="M 16,435 Q 42,428 68,436 T 118,434"></path>
+<path d="M 10,455 Q 38,448 64,456 T 112,453"></path>
+</g>
+<!-- Bottom-Left Vintage 10 BANI Postage Stamp -->
+<g transform="translate(14, 466)">
+<rect fill="#9ea38a" height="64" rx="2" stroke="#ebe1cf" stroke-dasharray="3,2" stroke-width="2.5" width="54" x="0" y="0"></rect>
+<rect fill="none" height="54" stroke="#5b614b" stroke-width="1" width="44" x="5" y="5"></rect>
+<circle cx="27" cy="28" fill="#7c8269" opacity="0.7" r="12"></circle>
+<text fill="#3f4433" font-family="serif" font-size="11" font-weight="bold" x="9" y="55">10</text>
+<text fill="#3f4433" font-family="serif" font-size="6.5" x="26" y="55">POSTA</text>
+</g>
+</svg>
+<!-- Inner Tilted Cream Handmade Paper Sheet -->
+<div class="vintage-cream-sheet">
+<div class="message-title" data-field="wishTitle" id="msg-title" spellcheck="false">Merry Christmas ✨</div>
+<div class="message-body">
+<span data-field="wishMessage" id="typed-text" spellcheck="false"></span><span class="cursor"></span>
+</div>
+<button id="close-msg-btn" onclick="handleNextBtnClick(event)" type="button">
+<span data-field="nextBtnText" id="next-btn-text" spellcheck="false">ဆက်ကြည့်ရန်</span>
+</button>
+</div>
+<!-- Foreground Vintage Christmas Scrapbook Stickers & Garland -->
+<svg aria-hidden="true" class="vintage-collage-svg" preserveaspectratio="none" viewbox="0 0 470 540">
+<!-- Top Pine Garland Branches & Pinecones -->
+<g>
+<!-- Left Pine Branch -->
+<path d="M -10,12 Q 75,38 155,14" fill="none" stroke="#2d4c2b" stroke-width="4"></path>
+<path d="M 10,16 L -4,34 M 22,19 L 12,42 M 36,22 L 28,46 M 52,24 L 46,48 M 68,25 L 65,47 M 84,25 L 85,46 M 102,23 L 106,42 M 120,20 L 126,38" stroke="#1e381d" stroke-linecap="round" stroke-width="2.4"></path>
+<path d="M 18,18 L 28,38 M 44,23 L 56,42 M 76,25 L 90,41 M 110,22 L 122,36" stroke="#3f663c" stroke-linecap="round" stroke-width="1.8"></path>
+<!-- Right Pine Branch -->
+<path d="M 225,8 Q 345,35 480,10" fill="none" stroke="#2d4c2b" stroke-width="4"></path>
+<path d="M 245,12 L 236,32 M 265,16 L 258,38 M 286,20 L 280,43 M 308,22 L 304,45 M 330,23 L 328,46 M 354,23 L 356,45 M 378,21 L 382,42 M 402,18 L 410,39 M 426,15 L 436,36 M 448,12 L 458,32" stroke="#1e381d" stroke-linecap="round" stroke-width="2.4"></path>
+<path d="M 275,18 L 288,37 M 318,23 L 332,41 M 366,22 L 380,39 M 414,17 L 428,34" stroke="#3f663c" stroke-linecap="round" stroke-width="1.8"></path>
+<!-- Tiny Brown Pinecones -->
+<ellipse cx="62" cy="24" fill="#633c22" rx="7" ry="10" stroke="#3e2312" stroke-width="1" transform="rotate(20 62 24)"></ellipse>
+<ellipse cx="305" cy="22" fill="#633c22" rx="7" ry="10" stroke="#3e2312" stroke-width="1" transform="rotate(-15 305 22)"></ellipse>
+<ellipse cx="395" cy="20" fill="#57331b" rx="6.5" ry="9" stroke="#3e2312" stroke-width="1" transform="rotate(25 395 20)"></ellipse>
+</g>
+<!-- Top-Right Baby's Breath White Blossoms, Heart Cookie & Star Anise -->
+<g transform="translate(352, 42)">
+<!-- White Baby's Breath Flowers -->
+<circle cx="14" cy="14" fill="#ffffff" r="4"></circle>
+<circle cx="24" cy="10" fill="#f8fafc" r="3.5"></circle>
+<circle cx="32" cy="18" fill="#ffffff" r="4"></circle>
+<circle cx="42" cy="26" fill="#f8fafc" r="3.5"></circle>
+<circle cx="18" cy="24" fill="#f1f5f9" r="3.2"></circle>
+<circle cx="48" cy="36" fill="#ffffff" r="3.8"></circle>
+<!-- Heart-Shaped Jam Gingerbread Cookie -->
+<g transform="translate(8, 22) rotate(10)">
+<path d="M 24,10 C 18,0 4,2 4,14 C 4,25 24,38 24,38 C 24,38 44,25 44,14 C 44,2 30,0 24,10 Z" fill="#b87842" stroke="#f8fafc" stroke-width="2.2"></path>
+<path d="M 24,15 C 20,9 12,10 12,17 C 12,23 24,31 24,31 C 24,31 36,23 36,17 C 36,10 28,9 24,15 Z" fill="#731d24"></path>
+</g>
+<!-- Star Anise Pod -->
+<g transform="translate(46, 68)">
+<polygon fill="#5e2f19" points="0,-16 4,-5 15,-8 7,1 14,11 3,7 -2,16 -5,6 -16,8 -7,0 -13,-10 -3,-5" stroke="#3d1c0d" stroke-width="1"></polygon>
+<circle cx="0" cy="0" fill="#8c4a2b" r="2.5"></circle>
+</g>
+<!-- Small Cinnamon Star Cookie -->
+<g transform="translate(36, 98) rotate(-12)">
+<polygon fill="#b4835b" points="0,-12 3.5,-4 12,-4 5,2 7.5,11 0,6 -7.5,11 -5,2 -12,-4 -3.5,-4" stroke="#f8fafc" stroke-width="1.6"></polygon>
+</g>
+</g>
+<!-- Left Side Cute Gingerbread Man & Crossed Cinnamon Sticks -->
+<g transform="translate(8, 220)">
+<!-- Crossed Cinnamon Sticks -->
+<rect fill="#7c4221" height="32" rx="2" stroke="#4a240f" stroke-width="0.8" transform="rotate(32 28 34)" width="5" x="26" y="18"></rect>
+<rect fill="#8f4e29" height="32" rx="2" stroke="#4a240f" stroke-width="0.8" transform="rotate(-24 30 34)" width="5" x="28" y="18"></rect>
+<!-- Gingerbread Man -->
+<g transform="translate(2, 16) rotate(-14)">
+<circle cx="16" cy="10" fill="#a86432" r="8"></circle>
+<path d="M 4,20 L 28,20 L 25,34 L 28,46 L 20,46 L 16,36 L 12,46 L 4,46 L 7,34 Z" fill="#a86432" stroke="#85491e" stroke-width="0.8"></path>
+<circle cx="13.5" cy="8.5" fill="#ffffff" r="1.1"></circle>
+<circle cx="18.5" cy="8.5" fill="#ffffff" r="1.1"></circle>
+<path d="M 13,12 Q 16,15 19,12" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="1.2"></path>
+<circle cx="16" cy="24" fill="#dc2626" r="1.4"></circle>
+<circle cx="16" cy="29" fill="#16a34a" r="1.4"></circle>
+</g>
+</g>
+<!-- Bottom-Left Gold Filigree Bauble Ornament -->
+<g transform="translate(175, 488)">
+<rect fill="#c9a24b" height="5" rx="1" width="6" x="-3" y="-24"></rect>
+<circle cx="0" cy="0" fill="#f7f1e3" r="19" stroke="#c9a24b" stroke-width="1.6"></circle>
+<path d="M -14,-8 Q 0,-16 14,-8 M -17,2 Q 0,12 17,2 M -10,13 Q 0,4 10,13" fill="none" stroke="#c9a24b" stroke-width="1.2"></path>
+</g>
+<!-- Bottom-Right Decorated Vintage Christmas Tree -->
+<g transform="translate(345, 365)">
+<!-- Tree Tiers -->
+<polygon fill="#234223" points="62,12 28,62 96,62"></polygon>
+<polygon fill="#1c361c" points="62,38 18,98 106,98"></polygon>
+<polygon fill="#162c16" points="62,68 8,136 116,136"></polygon>
+<polygon fill="#122412" points="62,100 0,174 124,174"></polygon>
+<!-- White Star Ornaments & Pearl Baubles on Tree -->
+<polygon fill="#f8fafc" points="62,24 64,29 69,29 65,32 66,37 62,34 58,37 59,32 55,29 60,29"></polygon>
+<polygon fill="#f8fafc" points="46,76 48,81 53,81 49,84 50,89 46,86 42,89 43,84 39,81 44,81"></polygon>
+<polygon fill="#f8fafc" points="78,86 80,91 85,91 81,94 82,99 78,96 74,99 75,94 71,91 76,91"></polygon>
+<polygon fill="#f8fafc" points="36,126 38,131 43,131 39,134 40,139 36,136 32,139 33,134 29,131 34,131"></polygon>
+<polygon fill="#f8fafc" points="84,132 86,137 91,137 87,140 88,145 84,142 80,145 81,140 77,137 82,137"></polygon>
+<circle cx="58" cy="54" fill="#fde68a" r="3"></circle>
+<circle cx="72" cy="64" fill="#e2e8f0" r="2.8"></circle>
+<circle cx="62" cy="112" fill="#fde68a" r="3.2"></circle>
+<circle cx="52" cy="152" fill="#e2e8f0" r="3.2"></circle>
+<circle cx="96" cy="158" fill="#fde68a" r="3"></circle>
+</g>
+</svg>
+</div>
+</div>
+<!-- ========================================================================
+       STAGE 4: 3 HANGING PHOTOS ON CLOTHESLINE
+       ======================================================================== -->
+<div id="gallery-screen">
+<div class="clothesline-wrapper">
+<svg class="rope-svg" preserveaspectratio="none" viewbox="0 0 900 120">
+<path d="M -30,10 Q 450,95 930,10" fill="none" stroke="#d4af37" stroke-linecap="round" stroke-width="3.5"></path>
+<circle cx="150" cy="40" fill="#fde047" r="4.5"></circle>
+<circle cx="300" cy="52" fill="#f87171" r="4.5"></circle>
+<circle cx="450" cy="53" fill="#38bdf8" r="4.5"></circle>
+<circle cx="600" cy="52" fill="#4ade80" r="4.5"></circle>
+<circle cx="750" cy="40" fill="#fde047" r="4.5"></circle>
+</svg>
+<!-- Photo 1 -->
+<div class="hanging-photo" onclick="handlePhotoCardClick(0)">
+<div class="clip"></div>
+<div class="photo-img-box">
+<img alt="Memory 1" id="photo-img-0" src=""/>
+
+</div>
+<div class="photo-caption" id="photo-cap-0" spellcheck="false">Memory #1 ❄️</div>
+</div>
+<!-- Photo 2 -->
+<div class="hanging-photo" onclick="handlePhotoCardClick(1)">
+<div class="clip"></div>
+<div class="photo-img-box">
+<img alt="Memory 2" id="photo-img-1" src=""/>
+
+</div>
+<div class="photo-caption" id="photo-cap-1" spellcheck="false">Memory #2 🎄</div>
+</div>
+<!-- Photo 3 -->
+<div class="hanging-photo" onclick="handlePhotoCardClick(2)">
+<div class="clip"></div>
+<div class="photo-img-box">
+<img alt="Memory 3" id="photo-img-2" src=""/>
+
+</div>
+<div class="photo-caption" id="photo-cap-2" spellcheck="false">Memory #3 ✨</div>
+</div>
+</div>
+</div>
+<!-- Lightbox Modal -->
+<div id="lightbox" onclick="if(event.target===this) closeLightbox()">
+<button class="lb-btn" id="lb-close" onclick="closeLightbox()" type="button">✕</button>
+<button class="lb-btn" id="lb-prev" onclick="changePhoto(-1)" type="button">‹</button>
+<div class="lightbox-content">
+<img alt="Large view" id="lb-img" src=""/>
+<div id="lb-caption"></div>
+</div>
+<button class="lb-btn" id="lb-next" onclick="changePhoto(1)" type="button">›</button>
+</div>
+<!-- Loading Modal -->
+
+<!-- Reset Confirmation Modal -->
+
+<script>
+  const STORAGE_KEY = 'christmas_card_studio_v3';
+
+  function getDefaultState() {
+    return {
+      theme: 'midnight-pine',
+      passcode: '1434',
+      lockTitle: 'Merry Christmas ✨',
+      lockSubtitle: 'Passcode ရိုက်ထည့်ပါ ✨',
+      treeHint: 'ခရစ္စမတ်သစ်ပင်လေးကို နှိပ်ကြည့်ပါ 🎄',
+      wishTitle: 'Merry Christmas ✨',
+      wishMessage: '🎄❤️ Merry Christmas ပါ မောင်ချစ်ရတဲ့ မမရေ။\nပထမဆုံးအနေနဲ့ မောင့်ဘဝထဲကို ရောက်လာပေးခဲ့တဲ့အတွက် ကျေးဇူးတင်ပါတယ်။ မောင့်အတွက်တော့ မမဟာ သာမန်လူတစ်ယောက်ထက် ပိုပြီးအဓိပ္ပာယ်ရှိတဲ့သူတစ်ယောက်ပါ။ မမနဲ့တွေ့ဆုံခွင့်ရခဲ့တာ၊ မမနဲ့စကားတွေပြောခွင့်ရခဲ့တာ၊ အတူတူရယ်မောပျော်ရွှင်ခွင့်ရခဲ့တာတွေဟာ မောင့်အတွက် တန်ဖိုးရှိတဲ့အမှတ်တရလေးတွေပါပဲ။\n\nဒီခရစ်စမတ်ကစပြီး နောက်လာမယ့်နေ့ရက်တိုင်းမှာ မမစိတ်ချမ်းသာ ကိုယ်ကျန်းမာနဲ့ အရာရာအဆင်ပြေပါစေလို့ မောင်ဆုတောင်းပေးပါတယ်။ မမရဲ့ရည်မှန်းချက်တွေ အောင်မြင်ပါစေ။ ကြိုးစားသမျှတွေလည်း အရာထင်ပါစေ။ စိတ်ကူးထားတဲ့အိပ်မက်တွေကိုလည်း တစ်နေ့နေ့မှာ အကောင်အထည်ဖော်နိုင်ပါစေနော်။ ဘယ်လောက်ပဲ ပင်ပန်းခက်ခဲတဲ့နေ့တွေ ရှိနေပါစေ စိတ်ဓာတ်မကျဘဲ အကောင်းဆုံးရှေ့ဆက်နိုင်ပါစေ။\n\nတစ်ခါတလေ မမလည်း ပင်ပန်းနွမ်းနယ်တာတွေ၊ စိတ်ညစ်စရာတွေ ရှိမှာပါပဲ။ အဲ့ဒီအချိန်တွေမှာ ကိုယ့်ကိုယ်ကိုလည်း ဂရုစိုက်ပေးပါနော်။ အရာရာကို တစ်ယောက်တည်း အားတင်းပြီး ရင်ဆိုင်နေစရာမလိုပါဘူး။ မမရဲ့ပျော်ရွှင်မှုတွေကိုပဲဖြစ်ဖြစ် ဝမ်းနည်းမှုတွေကိုပဲဖြစ်ဖြစ် မောင်နဲ့မျှဝေလို့ရတယ်ဆိုတာ မမေ့ပါနဲ့။\n\nမောင်တို့နှစ်ယောက်ကြားမှာလည်း နားလည်မှုတွေ ပိုရှိလာပါစေ။ စိတ်ကောက်တာတွေ၊ အဆင်မပြေတာတွေ ရှိလာခဲ့ရင်လည်း တစ်ယောက်ကိုတစ်ယောက် လက်မလွှတ်ဘဲ နားလည်ပေးနိုင်ကြပါစေ။ အချစ်ဆိုတာ ပျော်ရွှင်နေတဲ့အချိန်မှာပဲ ချစ်နေတာမျိုးမဟုတ်ဘဲ ခက်ခဲတဲ့အချိန်တွေမှာပါ အတူတူရပ်တည်ပေးနိုင်တာမျိုးလို့ မောင်ယုံကြည်ပါတယ်။\n\nနောက်လာမယ့် Christmas တွေမှာလည်း ဒီနေ့ထက် ပိုပြီးပျော်ရွှင်စရာကောင်းတဲ့ အမှတ်တရတွေ အတူတူဖန်တီးနိုင်ကြပါစေ။ အချိန်တွေ ဘယ်လောက်ပဲပြောင်းလဲသွားပါစေ တစ်ယောက်အပေါ်တစ်ယောက်ထားတဲ့ ချစ်ခြင်းမေတ္တာနဲ့ နားလည်မှုတွေ မလျော့ပါစေနဲ့။\n\nနောက်ဆုံးအနေနဲ့ မောင်ဆုတောင်းပေးချင်တာက မမရဲ့ဘဝမှာ ကောင်းမွန်တဲ့အရာတွေပဲ ကြုံတွေ့ရပါစေ။ မမလိုချင်တဲ့အရာတွေ ရရှိပါစေ။ မမရဲ့မျက်နှာပေါ်က အပြုံးလေးတွေ ဘယ်တော့မှ မပျောက်ကွယ်ပါစေနဲ့။ မောင်လည်း မမအတွက် ပျော်ရွှင်စရာတွေ ယူဆောင်ပေးနိုင်တဲ့သူတစ်ယောက် ဖြစ်ချင်ပါတယ်။\n\nMerry Christmas ပါ မောင်ချစ်ရတဲ့ မမရေ။ ❤️🎄',
+      nextBtnText: 'ဆက်ကြည့်ရန်',
+      musicName: '',
+      musicDataUrl: '',
+      photos: [
+        {
+          src: 'https://i.ibb.co/k2MjJ7y5/photo-2026-12-25-20-09-13.jpg',
+          caption: 'Memory #1 ❄️'
+        },
+        {
+          src: 'https://i.ibb.co/zH2DRVGN/photo-2026-12-25-20-09-11.jpg',
+          caption: 'Memory #2 🎄'
+        },
+        {
+          src: 'https://i.ibb.co/SDsJ0sk1/photo-2026-12-25-20-09-09.jpg',
+          caption: 'Memory #3 ✨'
+        }
+      ]
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return getDefaultState();
+      const parsed = JSON.parse(raw);
+      return { ...getDefaultState(), ...parsed };
+    } catch (e) {
+      return getDefaultState();
+    }
+  }
+
+  let state = getDefaultState();
+  let currentMode = document.getElementById('studio-toolbar') ? 'edit' : 'preview';
+  let stage = 'passcode';
+  let typingTimer = null;
+
+  function updateSizeMeter() {
+    const badge = document.getElementById('size-badge');
+    if (!badge) return;
+    const totalBytes = new Blob([JSON.stringify(state)]).size + 38000;
+    const mb = (totalBytes / (1024 * 1024)).toFixed(2);
+    badge.textContent = `${mb}MB`;
+    badge.classList.toggle('warn', totalBytes > 880 * 1024);
+  }
+
+  function toggleToolbarCollapse() {
+    const bar = document.getElementById('studio-toolbar');
+    const btn = document.getElementById('bar-toggle-btn');
+    if (!bar || !btn) return;
+    const isCollapsed = bar.classList.toggle('collapsed');
+    btn.textContent = isCollapsed ? '▾' : '▴';
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      console.warn('Storage quota exceeded, keeping in memory for link generation:', e);
+    }
+    updateSizeMeter();
+  }
+
+  /* ==========================================================================
+     2. MP3 BACKGROUND MUSIC (AUTO-PLAYS ON PASSCODE UNLOCK, NO TOGGLE OFF)
+     ========================================================================== */
+  const bgMusic = document.getElementById('bg-music');
+  bgMusic.volume = 0.85;
+  let isMusicStarted = false;
+
+  bgMusic.addEventListener('playing', () => {
+    const badge = document.getElementById('music-badge');
+    const statusTxt = document.getElementById('music-status-text');
+    statusTxt.textContent = 'Playing music';
+    badge.classList.add('visible');
+  });
+
+  function syncAudioSource() {
+    if (state.musicDataUrl) {
+      if (bgMusic.src !== state.musicDataUrl) {
+        bgMusic.src = state.musicDataUrl;
+      }
+    } else {
+      bgMusic.src = 'https://www.image2url.com/r2/default/audio/1798206665151-72c730fc-dccc-4cc5-8756-f41a91a65fc1.m4a';
+    }
+  }
+
+  function startLockedMusic() {
+    syncAudioSource();
+    const badge = document.getElementById('music-badge');
+    const statusTxt = document.getElementById('music-status-text');
+
+    bgMusic.play().then(() => {
+      isMusicStarted = true;
+      statusTxt.textContent = 'Playing music';
+      badge.classList.add('visible');
+    }).catch((err) => {
+      console.warn('Audio playback waiting or file missing:', err);
+    });
+  }
+
+  function stopMusicForEdit() {
+    bgMusic.pause();
+    bgMusic.currentTime = 0;
+    isMusicStarted = false;
+    const badge = document.getElementById('music-badge');
+    if (badge) badge.classList.remove('visible');
+  }
+
+  // Stop music immediately if user exits/leaves/hides the Preview page
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopMusicForEdit();
+    }
+  });
+  window.addEventListener('pagehide', stopMusicForEdit);
+  window.addEventListener('beforeunload', stopMusicForEdit);
+
+  /* ==========================================================================
+     3. DEVICE MP3 UPLOAD + SILENT AUTOMATIC COMPRESSION (UNDER 1MB FOR LINK)
+     ========================================================================== */
+  function arrayBufferToDataUrl(buffer, mimeType) {
+    return new Promise((resolve, reject) => {
+      const blob = new Blob([buffer], { type: mimeType });
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  function encodeWavFallback(audioBuffer) {
+    const numChannels = 1;
+    const sampleRate = audioBuffer.sampleRate;
+    const samples = audioBuffer.getChannelData(0);
+    const dataLength = samples.length * 2;
+    const buffer = new ArrayBuffer(44 + dataLength);
+    const view = new DataView(buffer);
+
+    function writeStr(offset, str) {
+      for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+    }
+
+    writeStr(0, 'RIFF');
+    view.setUint32(4, 36 + dataLength, true);
+    writeStr(8, 'WAVE');
+    writeStr(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, numChannels, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, 'data');
+    view.setUint32(40, dataLength, true);
+
+    let offset = 44;
+    for (let i = 0; i < samples.length; i++, offset += 2) {
+      const s = Math.max(-1, Math.min(1, samples[i]));
+      view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+    }
+    return new Blob([buffer], { type: 'audio/wav' });
+  }
+
+  async function compressAudioFile(file) {
+    if (file.size <= 360 * 1024) {
+      const buf = await file.arrayBuffer();
+      return await arrayBufferToDataUrl(buf, file.type || 'audio/mpeg');
+    }
+
+    const arrayBuffer = await file.arrayBuffer();
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const tempCtx = new AudioCtx();
+    const decoded = await tempCtx.decodeAudioData(arrayBuffer);
+    if (tempCtx.close) await tempCtx.close();
+
+    const useMp3 = typeof window.lamejs !== 'undefined';
+    const maxSec = useMp3 ? 65 : 24;
+    const duration = Math.min(decoded.duration, maxSec);
+    const targetRate = useMp3 ? 22050 : 11025;
+    const targetFrames = Math.floor(duration * targetRate);
+
+    const offlineCtx = new OfflineAudioContext(1, targetFrames, targetRate);
+    const source = offlineCtx.createBufferSource();
+    source.buffer = decoded;
+
+    const gainNode = offlineCtx.createGain();
+    gainNode.gain.setValueAtTime(0.01, 0);
+    gainNode.gain.linearRampToValueAtTime(1.0, Math.min(0.3, duration * 0.1));
+    if (duration > 3) {
+      gainNode.gain.setValueAtTime(1.0, duration - 1.5);
+      gainNode.gain.linearRampToValueAtTime(0.01, duration);
+    }
+
+    source.connect(gainNode);
+    gainNode.connect(offlineCtx.destination);
+    source.start(0, 0, duration);
+
+    const rendered = await offlineCtx.startRendering();
+
+    if (useMp3) {
+      try {
+        const kbps = duration > 45 ? 32 : 48;
+        const floatSamples = rendered.getChannelData(0);
+        const int16Samples = new Int16Array(floatSamples.length);
+        for (let i = 0; i < floatSamples.length; i++) {
+          const s = Math.max(-1, Math.min(1, floatSamples[i]));
+          int16Samples[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+        }
+
+        const encoder = new window.lamejs.Mp3Encoder(1, targetRate, kbps);
+        const blockSize = 1152;
+        const chunks = [];
+        for (let i = 0; i < int16Samples.length; i += blockSize) {
+          const chunk = int16Samples.subarray(i, i + blockSize);
+          const buf = encoder.encodeBuffer(chunk);
+          if (buf.length > 0) chunks.push(buf);
+        }
+        const endBuf = encoder.flush();
+        if (endBuf.length > 0) chunks.push(endBuf);
+
+        const mp3Blob = new Blob(chunks, { type: 'audio/mp3' });
+        return await new Promise((resolve, reject) => {
+          const r = new FileReader();
+          r.onload = () => resolve(r.result);
+          r.onerror = reject;
+          r.readAsDataURL(mp3Blob);
+        });
+      } catch (mp3Err) {
+        console.warn('MP3 encoder fallback to WAV:', mp3Err);
+      }
+    }
+
+    const wavBlob = encodeWavFallback(rendered);
+    return await new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(r.result);
+      r.onerror = reject;
+      r.readAsDataURL(wavBlob);
+    });
+  }
+
+  async function handleMusicUpload(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+
+    const procModal = document.getElementById('processing-modal');
+    procModal.classList.add('visible');
+
+    try {
+      const compressedDataUrl = await compressAudioFile(file);
+      state.musicName = file.name.replace(/\.[^/.]+$/, '').slice(0, 18) + '.mp3';
+      state.musicDataUrl = compressedDataUrl;
+      syncAudioSource();
+      renderMusicToolbarUI();
+      saveState();
+    } catch (err) {
+      console.error('Audio upload failed:', err);
+      console.warn('MP3 upload failed');
+    } finally {
+      procModal.classList.remove('visible');
+      event.target.value = '';
+    }
+  }
+
+  function clearUploadedMusic() {
+    state.musicName = '';
+    state.musicDataUrl = '';
+    stopMusicForEdit();
+    syncAudioSource();
+    renderMusicToolbarUI();
+    saveState();
+  }
+
+  function renderMusicToolbarUI() {
+    const label = document.getElementById('mp3-label');
+    const clearBtn = document.getElementById('mp3-clear-btn');
+    if (!label || !clearBtn) return;
+    if (state.musicDataUrl) {
+      const kb = Math.round((state.musicDataUrl.length * 0.75) / 1024);
+      label.textContent = `${state.musicName} (${kb}KB)`;
+      clearBtn.style.display = 'inline-flex';
+    } else {
+      label.textContent = 'MP3';
+      clearBtn.style.display = 'none';
+    }
+  }
+
+  /* ==========================================================================
+     4. WATER WAVE TOUCH EFFECT + 60 FPS CANVAS SCENE
+     ========================================================================== */
+  const canvas = document.getElementById('scene');
+  const ctx = canvas.getContext('2d', { alpha: true });
+  let W, H;
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const waterWaves = [];
+
+  function spawnWaterWave(x, y) {
+    if (waterWaves.length > 24) waterWaves.shift();
+    waterWaves.push({
+      x,
+      y,
+      age: 0,
+      maxAge: 68,
+      maxRadius: 115,
+      droplets: Array.from({ length: 5 }, (_, i) => ({
+        angle: (i / 5) * Math.PI * 2 + Math.random() * 0.6,
+        speed: 0.7 + Math.random() * 0.9,
+        size: 1.5 + Math.random() * 1.5
+      }))
+    });
+  }
+
+  window.addEventListener('pointerdown', (e) => {
+    spawnWaterWave(e.clientX, e.clientY);
+  });
+
+  function createGlowSprite(color, radius) {
+    const c = document.createElement('canvas');
+    const size = radius * 4;
+    c.width = size;
+    c.height = size;
+    const gctx = c.getContext('2d');
+    const half = size / 2;
+    const grad = gctx.createRadialGradient(half, half, 0, half, half, half);
+    grad.addColorStop(0, '#ffffff');
+    grad.addColorStop(0.28, color);
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    gctx.fillStyle = grad;
+    gctx.beginPath();
+    gctx.arc(half, half, half, 0, Math.PI * 2);
+    gctx.fill();
+    return c;
+  }
+
+  function createButterflyWingSprite(wing1, wing2) {
+    const c = document.createElement('canvas');
+    c.width = 48;
+    c.height = 60;
+    const wctx = c.getContext('2d');
+    wctx.translate(4, 28);
+
+    const grad = wctx.createRadialGradient(0, 0, 2, 16, 0, 30);
+    grad.addColorStop(0, '#ffffff');
+    grad.addColorStop(0.4, wing1);
+    grad.addColorStop(1, wing2);
+
+    wctx.fillStyle = grad;
+    wctx.strokeStyle = 'rgba(255,255,255,0.9)';
+    wctx.lineWidth = 1.2;
+
+    wctx.beginPath();
+    wctx.moveTo(0, -1);
+    wctx.bezierCurveTo(10, -24, 34, -22, 30, -4);
+    wctx.bezierCurveTo(28, 3, 12, 4, 0, 1);
+    wctx.closePath();
+    wctx.globalAlpha = 0.85;
+    wctx.fill();
+    wctx.stroke();
+
+    wctx.beginPath();
+    wctx.moveTo(0, 1);
+    wctx.bezierCurveTo(14, 2, 26, 12, 18, 22);
+    wctx.bezierCurveTo(11, 27, 3, 18, 0, 6);
+    wctx.closePath();
+    wctx.globalAlpha = 0.8;
+    wctx.fill();
+    wctx.stroke();
+
+    wctx.fillStyle = '#ffffff';
+    wctx.beginPath();
+    wctx.arc(21, -10, 1.4, 0, Math.PI * 2);
+    wctx.arc(14, 14, 1.2, 0, Math.PI * 2);
+    wctx.fill();
+    return c;
+  }
+
+  const SPRITES = {
+    green1: createGlowSprite('#10b981', 5),
+    green2: createGlowSprite('#34d399', 5),
+    green3: createGlowSprite('#6ee7b7', 5),
+    gold: createGlowSprite('#fde047', 7),
+    cyan: createGlowSprite('#38bdf8', 6),
+    trunk: createGlowSprite('#b45309', 4),
+    ornRed: createGlowSprite('#ef4444', 8),
+    ornGold: createGlowSprite('#f59e0b', 8),
+    ornPink: createGlowSprite('#ec4899', 8),
+    ornBlue: createGlowSprite('#38bdf8', 8),
+    ornPurple: createGlowSprite('#a855f7', 8),
+    starHalo: createGlowSprite('#fde047', 26)
+  };
+
+  const snowflakes = Array.from({ length: 105 }, () => ({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    r: Math.random() * 2.2 + 0.8,
+    vy: Math.random() * 1.0 + 0.35,
+    sway: Math.random() * Math.PI * 2
+  }));
+
+  let treeNodes = [];
+  let butterflies = [];
+  let butterflyTrails = [];
+  let treeFormation = 0;
+  let globalTime = 0;
+
+  function initSceneObjects() {
+    treeNodes = [];
+    const treeHeight = Math.min(H * 0.54, 410);
+    const maxRadius = treeHeight * 0.44;
+
+    for (let i = 0; i < 34; i++) {
+      treeNodes.push({
+        sprite: SPRITES.trunk,
+        drawSize: 10,
+        startX: W / 2 + (Math.random() - 0.5) * W * 0.8,
+        startY: H / 2 + (Math.random() - 0.5) * H * 0.8,
+        yOffset: -Math.random() * (treeHeight * 0.09),
+        radius: Math.random() * (maxRadius * 0.11),
+        angle: Math.random() * Math.PI * 2,
+        twinkle: Math.random() * 6,
+        px: 0, py: 0, pz: 0, pscale: 1
+      });
+    }
+
+    const pineSprites = [SPRITES.green1, SPRITES.green2, SPRITES.green3];
+    for (let i = 0; i < 400; i++) {
+      const progress = Math.pow(Math.random(), 0.92);
+      const tierWave = 1 + 0.16 * Math.sin(progress * Math.PI * 11);
+      const radiusAtY = (1 - progress) * maxRadius * tierWave;
+      treeNodes.push({
+        sprite: pineSprites[i % 3],
+        drawSize: 13 + Math.random() * 5,
+        startX: W / 2 + (Math.random() - 0.5) * W,
+        startY: H / 2 + (Math.random() - 0.5) * H,
+        yOffset: progress * treeHeight,
+        radius: Math.pow(Math.random(), 0.45) * radiusAtY,
+        angle: Math.random() * Math.PI * 2,
+        twinkle: Math.random() * Math.PI * 2,
+        px: 0, py: 0, pz: 0, pscale: 1
+      });
+    }
+
+    for (let strand = 0; strand < 2; strand++) {
+      const count = 80;
+      for (let i = 0; i < count; i++) {
+        const progress = i / count;
+        const tierWave = 1 + 0.12 * Math.sin(progress * Math.PI * 11);
+        treeNodes.push({
+          sprite: strand === 0 ? SPRITES.gold : SPRITES.cyan,
+          drawSize: strand === 0 ? 18 : 15,
+          startX: W / 2 + (Math.random() - 0.5) * W,
+          startY: H / 2 + (Math.random() - 0.5) * H,
+          yOffset: progress * treeHeight,
+          radius: (1 - progress) * maxRadius * tierWave + 3,
+          angle: progress * Math.PI * 9 + strand * Math.PI,
+          twinkle: i * 0.3,
+          px: 0, py: 0, pz: 0, pscale: 1
+        });
+      }
+    }
+
+    const ornSprites = [SPRITES.ornRed, SPRITES.ornGold, SPRITES.ornPink, SPRITES.ornBlue, SPRITES.ornPurple];
+    for (let i = 0; i < 30; i++) {
+      const progress = 0.08 + (i / 30) * 0.82;
+      treeNodes.push({
+        sprite: ornSprites[i % ornSprites.length],
+        drawSize: 22,
+        startX: W / 2 + (Math.random() - 0.5) * W,
+        startY: H / 2 + (Math.random() - 0.5) * H,
+        yOffset: progress * treeHeight,
+        radius: (1 - progress) * maxRadius * 0.96,
+        angle: i * 2.39996,
+        twinkle: Math.random() * Math.PI * 2,
+        px: 0, py: 0, pz: 0, pscale: 1
+      });
+    }
+
+    const bfThemes = [
+      { w1: '#e879f9', w2: '#7c3aed', trail: SPRITES.ornPurple },
+      { w1: '#38bdf8', w2: '#2563eb', trail: SPRITES.cyan },
+      { w1: '#fde047', w2: '#f59e0b', trail: SPRITES.gold },
+      { w1: '#6ee7b7', w2: '#059669', trail: SPRITES.green2 },
+      { w1: '#fda4af', w2: '#e11d48', trail: SPRITES.ornPink }
+    ];
+
+    butterflies = Array.from({ length: 6 }, (_, i) => {
+      const theme = bfThemes[i % bfThemes.length];
+      return {
+        x: W / 2 + (Math.random() - 0.5) * 340,
+        y: H * 0.32 + Math.random() * 200,
+        vx: 0,
+        vy: 0,
+        orbitAngle: (i / 6) * Math.PI * 2,
+        orbitRadius: 105 + Math.random() * 115,
+        orbitSpeed: (0.009 + Math.random() * 0.006) * (i % 2 === 0 ? 1 : -1),
+        wingPhase: Math.random() * Math.PI * 2,
+        flapSpeed: 0.2 + Math.random() * 0.05,
+        wingSprite: createButterflyWingSprite(theme.w1, theme.w2),
+        trailSprite: theme.trail,
+        scale: 0.78 + Math.random() * 0.28
+      };
+    });
+  }
+
+  function drawStar(cx, cy, time) {
+    const pulse = 1 + Math.sin(time * 3) * 0.1;
+    const haloSize = 105 * pulse;
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.drawImage(SPRITES.starHalo, cx - haloSize / 2, cy - haloSize / 2, haloSize, haloSize);
+
+    ctx.translate(cx, cy);
+    ctx.rotate(Math.sin(time * 1.2) * 0.08);
+    const outerR = 16 * pulse;
+    const innerR = 6.5 * pulse;
+    let rot = Math.PI * 1.5;
+    const step = Math.PI / 5;
+
+    ctx.beginPath();
+    ctx.moveTo(0, -outerR);
+    for (let i = 0; i < 5; i++) {
+      ctx.lineTo(Math.cos(rot) * outerR, Math.sin(rot) * outerR);
+      rot += step;
+      ctx.lineTo(Math.cos(rot) * innerR, Math.sin(rot) * innerR);
+      rot += step;
+    }
+    ctx.closePath();
+    ctx.fillStyle = '#fef9c3';
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawButterfly(bf) {
+    bf.wingPhase += bf.flapSpeed;
+    bf.orbitAngle += bf.orbitSpeed;
+
+    const targetX = W / 2 + Math.cos(bf.orbitAngle) * bf.orbitRadius * 1.3;
+    const targetY = H * 0.5 + Math.sin(bf.orbitAngle * 1.6) * 125;
+
+    bf.vx = (bf.vx + (targetX - bf.x) * 0.0025) * 0.96;
+    bf.vy = (bf.vy + (targetY - bf.y) * 0.0025) * 0.96;
+    bf.x += bf.vx;
+    bf.y += bf.vy + Math.sin(bf.wingPhase * 0.35) * 0.4;
+
+    if (butterflyTrails.length < 50 && Math.random() < 0.35) {
+      butterflyTrails.push({
+        x: bf.x + (Math.random() - 0.5) * 8,
+        y: bf.y + (Math.random() - 0.5) * 8,
+        vy: Math.random() * 0.4 + 0.15,
+        sprite: bf.trailSprite,
+        life: 1.0
+      });
+    }
+
+    const flap = Math.abs(Math.cos(bf.wingPhase)) * 0.8 + 0.2;
+    const tilt = Math.atan2(bf.vy, bf.vx) * 0.22;
+
+    ctx.save();
+    ctx.translate(bf.x, bf.y);
+    ctx.rotate(tilt);
+    ctx.scale(bf.scale, bf.scale);
+    ctx.globalCompositeOperation = 'lighter';
+
+    ctx.save();
+    ctx.scale(flap, 1);
+    ctx.drawImage(bf.wingSprite, -4, -28);
+    ctx.restore();
+
+    ctx.save();
+    ctx.scale(-flap, 1);
+    ctx.drawImage(bf.wingSprite, -4, -28);
+    ctx.restore();
+
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(0, -6);
+    ctx.lineTo(0, 8);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function drawWaterWaves() {
+    if (waterWaves.length === 0) return;
+    const waveRgb = getComputedStyle(document.body).getPropertyValue('--wave-rgb').trim() || '125, 211, 252';
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+
+    for (let i = waterWaves.length - 1; i >= 0; i--) {
+      const w = waterWaves[i];
+      w.age++;
+      if (w.age >= w.maxAge) {
+        waterWaves.splice(i, 1);
+        continue;
+      }
+
+      const progress = w.age / w.maxAge;
+      const easeOut = 1 - Math.pow(1 - progress, 3);
+      const alpha = (1 - progress) * 0.72;
+
+      for (let ring = 0; ring < 3; ring++) {
+        const ringDelay = ring * 0.14;
+        if (progress <= ringDelay) continue;
+        const rp = (progress - ringDelay) / (1 - ringDelay);
+        const rEase = 1 - Math.pow(1 - rp, 2.5);
+        const radius = 8 + rEase * (w.maxRadius - ring * 22);
+        const ringAlpha = (1 - rp) * (0.65 - ring * 0.16);
+
+        ctx.beginPath();
+        ctx.arc(w.x, w.y, radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(${waveRgb}, ${ringAlpha})`;
+        ctx.lineWidth = 2.4 - ring * 0.55;
+        ctx.stroke();
+      }
+
+      if (progress < 0.45) {
+        const cAlpha = (1 - progress / 0.45) * 0.25;
+        ctx.beginPath();
+        ctx.arc(w.x, w.y, 16 * easeOut + 4, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${cAlpha})`;
+        ctx.fill();
+      }
+
+      w.droplets.forEach(d => {
+        const dist = easeOut * 42 * d.speed;
+        const dx = w.x + Math.cos(d.angle) * dist;
+        const dy = w.y + Math.sin(d.angle) * dist - progress * 10;
+        ctx.beginPath();
+        ctx.arc(dx, dy, d.size * (1 - progress), 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${alpha * 0.85})`;
+        ctx.fill();
+      });
+    }
+
+    ctx.restore();
+  }
+
+  function animate() {
+    globalTime += 0.02;
+    ctx.clearRect(0, 0, W, H);
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+    for (let i = 0; i < snowflakes.length; i++) {
+      const s = snowflakes[i];
+      s.sway += 0.02;
+      s.y += s.vy;
+      s.x += Math.sin(s.sway) * 0.3;
+      if (s.y > H) { s.y = -5; s.x = Math.random() * W; }
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    if (stage === 'tree' || stage === 'gallery') {
+      if (stage === 'tree') {
+        if (treeFormation < 1) treeFormation += 0.018;
+        const ease = 1 - Math.pow(1 - treeFormation, 3);
+        const treeHeight = Math.min(H * 0.54, 410);
+        const baseY = H * 0.86;
+
+        for (let i = 0; i < treeNodes.length; i++) {
+          const n = treeNodes[i];
+          n.angle += 0.009;
+          n.twinkle += 0.06;
+          const x3d = Math.cos(n.angle) * n.radius;
+          const z3d = Math.sin(n.angle) * n.radius;
+          const p = 650 / (650 + z3d);
+
+          n.px = n.startX + ((W / 2 + x3d * p) - n.startX) * ease;
+          n.py = n.startY + ((baseY - n.yOffset) - n.startY) * ease;
+          n.pz = z3d;
+          n.pscale = p;
+        }
+
+        treeNodes.sort((a, b) => b.pz - a.pz);
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for (let i = 0; i < treeNodes.length; i++) {
+          const n = treeNodes[i];
+          const depthAlpha = n.pz < 0 ? 1 : 0.42;
+          const pulse = 0.65 + Math.sin(n.twinkle) * 0.35;
+          const size = n.drawSize * n.pscale;
+
+          ctx.globalAlpha = pulse * depthAlpha * ease;
+          ctx.drawImage(n.sprite, n.px - size * 0.5, n.py - size * 0.5, size, size);
+        }
+        ctx.restore();
+
+        if (ease > 0.8) {
+          drawStar(W / 2, baseY - treeHeight - 10, globalTime);
+        }
+      }
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = butterflyTrails.length - 1; i >= 0; i--) {
+        const t = butterflyTrails[i];
+        t.y += t.vy;
+        t.life -= 0.03;
+        if (t.life <= 0) {
+          butterflyTrails.splice(i, 1);
+          continue;
+        }
+        const s = 12 * t.life;
+        ctx.globalAlpha = t.life * 0.85;
+        ctx.drawImage(t.sprite, t.x - s * 0.5, t.y - s * 0.5, s, s);
+      }
+      ctx.restore();
+
+      for (let i = 0; i < butterflies.length; i++) {
+        drawButterfly(butterflies[i]);
+      }
+    }
+
+    drawWaterWaves();
+    requestAnimationFrame(animate);
+  }
+
+  /* ==========================================================================
+     5. PASSCODE UNLOCK -> AUTO-PLAY MP3 -> STAGE NAVIGATION
+     ========================================================================== */
+  let enteredCode = '';
+
+  function updateDots(status = '') {
+    const dots = document.querySelectorAll('.ornament');
+    dots.forEach((dot, idx) => {
+      dot.className = 'ornament';
+      if (idx < enteredCode.length) {
+        dot.classList.add('filled');
+        if (status) dot.classList.add(status);
+      }
+    });
+  }
+
+  function pressKey(num) {
+    if (enteredCode.length >= 4) return;
+    enteredCode += num;
+    updateDots();
+
+    if (enteredCode.length === 4) {
+      if (enteredCode === state.passcode) {
+        updateDots('success');
+        startLockedMusic();
+        setTimeout(() => {
+          enteredCode = '';
+          updateDots();
+          jumpToStage('tree');
+        }, 420);
+      } else {
+        updateDots('error');
+        const box = document.getElementById('keypad-box');
+        box.classList.add('shake');
+        setTimeout(() => {
+          box.classList.remove('shake');
+          enteredCode = '';
+          updateDots();
+        }, 450);
+      }
+    }
+  }
+
+  function clearKey() {
+    enteredCode = enteredCode.slice(0, -1);
+    updateDots();
+  }
+
+  function jumpToStage(targetStage) {
+    stage = targetStage;
+    clearTimeout(typingTimer);
+
+    document.querySelectorAll('.stage-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-stage-btn') === targetStage);
+    });
+
+    const passScreen = document.getElementById('passcode-screen');
+    const treeHint = document.getElementById('tree-hint');
+    const msgScreen = document.getElementById('message-screen');
+    const galScreen = document.getElementById('gallery-screen');
+
+    passScreen.classList.toggle('hidden', targetStage !== 'passcode');
+    msgScreen.classList.toggle('visible', targetStage === 'message');
+    galScreen.classList.toggle('visible', targetStage === 'gallery');
+
+    if (targetStage === 'tree') {
+      if (treeNodes.length === 0) initSceneObjects();
+      treeFormation = currentMode === 'edit' ? 1 : 0;
+      treeHint.classList.add('visible');
+    } else {
+      treeHint.classList.remove('visible');
+    }
+
+    if (targetStage === 'message') {
+      const textEl = document.getElementById('typed-text');
+      const msgBody = document.querySelector('.message-body');
+      const nextBtn = document.getElementById('close-msg-btn');
+      if (msgBody) msgBody.scrollTop = 0;
+      if (currentMode === 'edit') {
+        textEl.textContent = state.wishMessage;
+        nextBtn.classList.add('visible');
+      } else {
+        textEl.textContent = '';
+        nextBtn.classList.add('visible');
+        let i = 0;
+        let userScrolled = false;
+        const onUserScroll = () => {
+          if (!msgBody) return;
+          const nearBottom = msgBody.scrollTop + msgBody.clientHeight >= msgBody.scrollHeight - 28;
+          userScrolled = !nearBottom;
+        };
+        if (msgBody) {
+          msgBody.onscroll = onUserScroll;
+          msgBody.onclick = () => {
+            if (i < state.wishMessage.length) {
+              clearTimeout(typingTimer);
+              i = state.wishMessage.length;
+              textEl.textContent = state.wishMessage;
+              nextBtn.classList.add('visible');
+            }
+          };
+        }
+        function typeChar() {
+          if (i < state.wishMessage.length) {
+            const step = 2;
+            textEl.textContent += state.wishMessage.slice(i, i + step);
+            i += step;
+            if (msgBody && !userScrolled) {
+              msgBody.scrollTop = msgBody.scrollHeight;
+            }
+            typingTimer = setTimeout(typeChar, 22);
+          } else {
+            nextBtn.classList.add('visible');
+          }
+        }
+        typingTimer = setTimeout(typeChar, 260);
+      }
+    }
+  }
+
+  canvas.addEventListener('click', (e) => {
+    if (stage === 'tree' && currentMode === 'preview') {
+      if (Math.abs(e.clientX - W / 2) < 190 && e.clientY > H * 0.18 && e.clientY < H * 0.88) {
+        jumpToStage('message');
+      }
+    }
+  });
+
+  function handleTreeHintClick(e) {
+    if (currentMode === 'edit') {
+      if (e) e.stopPropagation();
+      const span = document.getElementById('tree-hint-text');
+      if (span) span.focus();
+      return;
+    }
+    jumpToStage('message');
+  }
+
+  function handleNextBtnClick(e) {
+    if (currentMode === 'edit') {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      const span = document.getElementById('next-btn-text');
+      if (span) span.focus();
+      return;
+    }
+    showGallery();
+  }
+
+  function showGallery() {
+    if (currentMode === 'edit') return;
+    jumpToStage('gallery');
+  }
+
+  /* ==========================================================================
+     6. EDITOR CONTROLS (MODE, THEME, PASSCODE, INLINE TEXT, PHOTO COMPRESSION)
+     ========================================================================== */
+  function setMode(mode) {
+    const hasToolbar = !!document.getElementById('studio-toolbar');
+    if (!hasToolbar) mode = 'preview';
+    currentMode = mode;
+    document.body.classList.remove('mode-edit', 'mode-preview');
+    document.body.classList.add(mode === 'edit' ? 'mode-edit' : 'mode-preview');
+
+    const editBtn = document.getElementById('btn-edit-mode');
+    const previewBtn = document.getElementById('btn-preview-mode');
+    if (editBtn) editBtn.classList.toggle('active', mode === 'edit');
+    if (previewBtn) previewBtn.classList.toggle('active', mode === 'preview');
+
+    const isEditable = mode === 'edit';
+    document.querySelectorAll('[contenteditable]').forEach(el => {
+      el.setAttribute('contenteditable', isEditable ? 'true' : 'false');
+    });
+
+    // Always stop music when entering or exiting Preview mode
+    stopMusicForEdit();
+
+    if (mode === 'preview') {
+      const bar = document.getElementById('studio-toolbar');
+      const toggleBtn = document.getElementById('bar-toggle-btn');
+      if (bar) bar.classList.remove('collapsed');
+      if (toggleBtn) toggleBtn.textContent = '▴';
+
+      enteredCode = '';
+      updateDots();
+      jumpToStage('passcode');
+    } else {
+      jumpToStage(stage);
+    }
+  }
+
+  function setTheme(themeName) {
+    state.theme = themeName;
+    document.body.setAttribute('data-theme', themeName);
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-theme-btn') === themeName);
+    });
+    saveState();
+  }
+
+  function updatePasscodeSetting(val) {
+    const clean = val.replace(/\D/g, '').slice(0, 4);
+    document.getElementById('passcode-input').value = clean;
+    if (clean.length === 4) {
+      state.passcode = clean;
+      saveState();
+    }
+  }
+
+  document.querySelectorAll('[data-field]').forEach(el => {
+    el.addEventListener('input', () => {
+      const key = el.getAttribute('data-field');
+      state[key] = el.innerText;
+      saveState();
+    });
+    el.addEventListener('paste', (e) => {
+      e.preventDefault();
+      const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+      document.execCommand('insertText', false, text);
+    });
+  });
+
+  [0, 1, 2].forEach(idx => {
+    const capEl = document.getElementById('photo-cap-' + idx);
+    capEl.addEventListener('input', () => {
+      state.photos[idx].caption = capEl.innerText;
+      saveState();
+    });
+    capEl.addEventListener('paste', (e) => {
+      e.preventDefault();
+      const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+      document.execCommand('insertText', false, text);
+    });
+  });
+
+  function handlePhotoCardClick(idx) {
+    const hasToolbar = !!document.getElementById('studio-toolbar');
+    if (currentMode === 'edit' && hasToolbar) {
+      const input = document.getElementById('photo-input-' + idx);
+      if (input) input.click();
+    } else {
+      openLightbox(idx);
+    }
+  }
+
+  function compressImage(file, maxDim = 540, initialQuality = 0.72) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const c = document.createElement('canvas');
+          c.width = w;
+          c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+
+          let q = initialQuality;
+          let dataUrl = c.toDataURL('image/jpeg', q);
+          while (dataUrl.length > 115000 && q > 0.35) {
+            q -= 0.1;
+            dataUrl = c.toDataURL('image/jpeg', q);
+          }
+          resolve(dataUrl);
+        };
+        img.onerror = reject;
+        img.src = e.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handlePhotoUpload(event, idx) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    try {
+      const dataUrl = await compressImage(file, 540, 0.72);
+      state.photos[idx].src = dataUrl;
+      document.getElementById('photo-img-' + idx).src = dataUrl;
+      saveState();
+    } catch (err) {
+      console.error(err);
+    } finally {
+      event.target.value = '';
+    }
+  }
+
+  /* ==========================================================================
+     7. LIGHTBOX & RESET MODAL
+     ========================================================================== */
+  let currentPhotoIdx = 0;
+
+  function openLightbox(idx) {
+    currentPhotoIdx = idx;
+    document.getElementById('lb-img').src = state.photos[idx].src;
+    document.getElementById('lb-caption').textContent = state.photos[idx].caption;
+    document.getElementById('lightbox').classList.add('visible');
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('visible');
+  }
+
+  function changePhoto(dir) {
+    currentPhotoIdx = (currentPhotoIdx + dir + 3) % 3;
+    document.getElementById('lb-img').src = state.photos[currentPhotoIdx].src;
+    document.getElementById('lb-caption').textContent = state.photos[currentPhotoIdx].caption;
+  }
+
+  (function attachLightboxSwipe() {
+    const lb = document.getElementById('lightbox');
+    if (!lb) return;
+    let startX = 0;
+    lb.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches.length === 1) startX = e.touches[0].clientX;
+    }, { passive: true });
+    lb.addEventListener('touchend', (e) => {
+      if (!e.changedTouches || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 45) {
+        changePhoto(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+  })();
+
+  function openResetModal() {
+    document.getElementById('reset-modal').classList.add('visible');
+  }
+
+  function closeResetModal() {
+    document.getElementById('reset-modal').classList.remove('visible');
+  }
+
+  function confirmReset() {
+    localStorage.removeItem(STORAGE_KEY);
+    state = getDefaultState();
+    stopMusicForEdit();
+    closeResetModal();
+    renderStateToDOM();
+    jumpToStage('passcode');
+  }
+
+  function renderStateToDOM() {
+    setTheme(state.theme);
+    const passInput = document.getElementById('passcode-input');
+    if (passInput) passInput.value = state.passcode;
+    const lockTitle = document.getElementById('lock-title');
+    if (lockTitle) lockTitle.textContent = state.lockTitle;
+    const lockSub = document.getElementById('lock-subtitle');
+    if (lockSub) lockSub.textContent = state.lockSubtitle;
+    const treeHintText = document.getElementById('tree-hint-text');
+    if (treeHintText) treeHintText.textContent = state.treeHint;
+    const msgTitle = document.getElementById('msg-title');
+    if (msgTitle) msgTitle.textContent = state.wishTitle;
+    const typedText = document.getElementById('typed-text');
+    if (typedText) typedText.textContent = state.wishMessage;
+    const nextBtnText = document.getElementById('next-btn-text');
+    if (nextBtnText) nextBtnText.textContent = state.nextBtnText;
+
+    [0, 1, 2].forEach(idx => {
+      const imgEl = document.getElementById('photo-img-' + idx);
+      const capEl = document.getElementById('photo-cap-' + idx);
+      if (imgEl && state.photos[idx]) imgEl.src = state.photos[idx].src;
+      if (capEl && state.photos[idx]) capEl.textContent = state.photos[idx].caption;
+    });
+
+    syncAudioSource();
+    renderMusicToolbarUI();
+    updateSizeMeter();
+  }
+
+  window.getSelfEditedHTML = function buildHostedChristmasHTML() {
+    const docClone = document.documentElement.cloneNode(true);
+    docClone.removeAttribute('data-self-editable');
+    const bodyClone = docClone.querySelector('body');
+    bodyClone.classList.remove('mode-edit');
+    bodyClone.classList.add('mode-preview');
+
+    // Always force exported/published link to start at Step 1 (Passcode screen)
+    const passClone = docClone.querySelector('#passcode-screen');
+    if (passClone) passClone.classList.remove('hidden');
+
+    const treeHintClone = docClone.querySelector('#tree-hint');
+    if (treeHintClone) treeHintClone.classList.remove('visible');
+
+    const msgClone = docClone.querySelector('#message-screen');
+    if (msgClone) msgClone.classList.remove('visible');
+
+    const typedClone = docClone.querySelector('#typed-text');
+    if (typedClone) typedClone.textContent = '';
+
+    const closeMsgBtnClone = docClone.querySelector('#close-msg-btn');
+    if (closeMsgBtnClone) closeMsgBtnClone.classList.remove('visible');
+
+    const galClone = docClone.querySelector('#gallery-screen');
+    if (galClone) galClone.classList.remove('visible');
+
+    const lbClone = docClone.querySelector('#lightbox');
+    if (lbClone) lbClone.classList.remove('visible');
+
+    docClone.querySelectorAll('.ornament').forEach(dot => {
+      dot.className = 'ornament';
+    });
+
+    // Ensure music badge starts hidden until passcode unlocks & song plays
+    const badgeClone = docClone.querySelector('#music-badge');
+    if (badgeClone) badgeClone.classList.remove('visible');
+
+    // Remove studio toolbar, modals, file inputs, and lamejs encoder script from published card
+    const toolbar = docClone.querySelector('#studio-toolbar');
+    if (toolbar) toolbar.remove();
+    const resetModal = docClone.querySelector('#reset-modal');
+    if (resetModal) resetModal.remove();
+    const procModal = docClone.querySelector('#processing-modal');
+    if (procModal) procModal.remove();
+    docClone.querySelectorAll('input[type="file"]').forEach(el => el.remove());
+    docClone.querySelectorAll('script[src*="lamejs"]').forEach(el => el.remove());
+
+    docClone.querySelectorAll('[contenteditable]').forEach(el => {
+      el.removeAttribute('contenteditable');
+    });
+    docClone.querySelectorAll('.photo-caption, #next-btn-text, #tree-hint-text').forEach(el => {
+      el.removeAttribute('onclick');
+    });
+
+    const serializedState = JSON.stringify(state).replace(/<\//g, '<\\/');
+    const scripts = docClone.querySelectorAll('script');
+    const mainScript = scripts[scripts.length - 1];
+    if (mainScript) {
+      mainScript.textContent = mainScript.textContent
+        .replace(
+          'let state = getDefaultState();',
+          () => `let state = ${serializedState};`
+        )
+        .replace(
+          "setMode('edit');",
+          () => "setMode('preview');"
+        );
+    }
+
+    return '<!DOCTYPE html>\n' + docClone.outerHTML;
+  };
+
+  window.addEventListener('DOMContentLoaded', () => {
+    renderStateToDOM();
+    initSceneObjects();
+    const isPublishedCard = !document.getElementById('studio-toolbar') || !document.documentElement.hasAttribute('data-self-editable');
+    setMode('preview');
+    if (isPublishedCard) {
+      closeLightbox();
+      jumpToStage('passcode');
+    }
+    animate();
+  });
+</script>
+</body>
+</html>
